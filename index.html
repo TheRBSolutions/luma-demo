@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a0d0d">
+<title>Luma ERP — Mandi Demo</title>
+<meta property="og:title" content="Luma ERP — Mandi ka Hisaab, Aasaan">
+<meta property="og:description" content="11 features, 7 minutes. Udhaar, stock, munafa — sab ek jagah.">
+<meta property="og:image" content="poster.jpg">
+<style>
+  :root{--maroon:#7a1f1f;--gold:#ffc800;--bg:#120a0a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--bg);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+  header{display:flex;align-items:center;gap:12px;padding:14px 20px}
+  header .dot{width:10px;height:34px;background:var(--gold)}
+  header h1{font-size:20px;font-weight:700;letter-spacing:.2px}
+  header p{font-size:13px;opacity:.7}
+  #stage{position:relative;width:100%;max-width:1200px;margin:0 auto;background:#000}
+  #stage video{display:block;width:100%;aspect-ratio:16/10;background:#000}
+  #chapters{max-width:1200px;margin:14px auto 30px;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+  .ch{display:flex;align-items:center;gap:10px;background:#241414;border:0;color:#fff;text-align:left;padding:10px 12px;border-radius:6px;cursor:pointer;font-size:14px}
+  .ch b{background:var(--gold);color:#5a1414;min-width:30px;height:30px;display:grid;place-items:center;border-radius:4px;font-size:15px}
+  .ch.on{background:var(--maroon);outline:2px solid var(--gold)}
+  .ch span{flex:1}
+  .ch i{font-style:normal;opacity:.6;font-size:12px}
+  #rotateHint{display:none}
+
+  /* Phone held upright: turn the player sideways so it fills the screen */
+  @media (orientation:portrait) and (max-width:900px){
+    body.landscape-mode{overflow:hidden}
+    body.landscape-mode header,body.landscape-mode #chapters{display:none}
+    body.landscape-mode #stage{
+      position:fixed;top:0;left:0;max-width:none;
+      width:100vh;width:100dvh;height:100vw;
+      transform-origin:top left;transform:translateX(100vw) rotate(90deg);
+      z-index:10;display:flex;align-items:center;justify-content:center}
+    body.landscape-mode #stage video{width:100%;height:100%;aspect-ratio:auto;object-fit:contain}
+    body.landscape-mode #rotateHint{display:block}
+  }
+  #exitBtn{display:none;position:absolute;top:10px;right:10px;z-index:20;background:rgba(0,0,0,.55);color:#fff;border:1px solid #fff5;border-radius:20px;padding:6px 14px;font-size:13px}
+  body.landscape-mode #exitBtn{display:block}
+  #playOverlay{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.35);cursor:pointer;z-index:5}
+  #playOverlay div{background:var(--maroon);border:3px solid var(--gold);border-radius:50%;width:84px;height:84px;display:grid;place-items:center}
+  #playOverlay div:after{content:"";border-left:28px solid #fff;border-top:17px solid transparent;border-bottom:17px solid transparent;margin-left:8px}
+</style>
+</head>
+<body>
+<header>
+  <div class="dot"></div>
+  <div><h1>Luma ERP — Mandi ka Hisaab, Aasaan</h1><p>11 features · 7 minute</p></div>
+</header>
+
+<div id="stage">
+  <video id="v" src="luma_demo.mp4" poster="poster.jpg" playsinline controls preload="metadata"></video>
+  <div id="playOverlay"><div></div></div>
+  <button id="exitBtn">✕ Close</button>
+</div>
+
+<div id="chapters"></div>
+
+<script>
+const CH=[[0,"Udhaar ki Hadd, Bill Wahin Band"],[34.3,"Kis ka Kitna Udhaar? Ek Nazar Mein"],[68.53,"Ek Click, Bill WhatsApp Par"],[93.96,"Sara Stock, Har Godam, Ek Jagah"],[126.03,"Mann Daalo, Kilo Khud Bane"],[169.9,"Har Kilo ki Asal Laagat"],[219.17,"Phansa Maal, Fauran Pakdo"],[252.54,"Kami Chhup Nahi Sakti"],[285.51,"Kaam Munshi ka, Control Aap ka"],[337.64,"Rate Ek Baar, Ghalti Zero"],[371.31,"Asal Munafa, Sirf Malik Dekhe"]];
+const v=document.getElementById('v'),box=document.getElementById('chapters'),stage=document.getElementById('stage');
+const isPhone=()=>matchMedia('(max-width:900px)').matches;
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+CH.forEach(([t,n],i)=>{const b=document.createElement('button');b.className='ch';b.innerHTML=`<b>${i+1}</b><span>${n}</span><i>${fmt(t)}</i>`;b.onclick=()=>{v.currentTime=t+0.05;start()};box.appendChild(b)});
+const btns=[...box.children];
+v.addEventListener('timeupdate',()=>{let k=0;CH.forEach(([t],i)=>{if(v.currentTime>=t)k=i});btns.forEach((b,i)=>b.classList.toggle('on',i===k))});
+
+async function goLandscape(){
+  if(!isPhone())return;
+  // Android Chrome: real fullscreen + rotate lock
+  try{
+    if(stage.requestFullscreen){await stage.requestFullscreen({navigationUI:'hide'});}
+    if(screen.orientation&&screen.orientation.lock){await screen.orientation.lock('landscape');return;}
+  }catch(e){}
+  // iPhone / fallback: turn the player sideways with CSS
+  document.body.classList.add('landscape-mode');
+}
+function exitLandscape(){
+  document.body.classList.remove('landscape-mode');
+  try{if(document.fullscreenElement)document.exitFullscreen();screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}
+}
+function start(){document.getElementById('playOverlay').style.display='none';goLandscape();v.play()}
+document.getElementById('playOverlay').onclick=start;
+document.getElementById('exitBtn').onclick=()=>{v.pause();exitLandscape()};
+v.addEventListener('play',()=>{document.getElementById('playOverlay').style.display='none'});
+v.addEventListener('ended',exitLandscape);
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)document.body.classList.remove('landscape-mode')});
+// Phone already turned sideways: no need for CSS rotation
+matchMedia('(orientation:landscape)').addEventListener('change',e=>{if(e.matches)document.body.classList.remove('landscape-mode')});
+</script>
+</body>
+</html>
