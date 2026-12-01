@@ -1,95 +1,118 @@
 <!DOCTYPE html>
-<html lang="ur">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1a0d0d">
-<title>Luma ERP — Mandi Demo</title>
-<meta property="og:title" content="Luma ERP — Mandi ka Hisaab, Aasaan">
-<meta property="og:description" content="11 features, 7 minutes. Udhaar, stock, munafa — sab ek jagah.">
+<title>Luma ERP — Laptop Tour</title>
+<meta property="og:title" content="Luma ERP — 30 features in 3 minutes">
+<meta property="og:description" content="8 sections, 30 features. Tap any point to jump straight to it.">
 <meta property="og:image" content="poster.jpg">
 <style>
-  :root{--maroon:#7a1f1f;--gold:#ffc800;--bg:#120a0a}
-  *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%;background:var(--bg);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
-  header{display:flex;align-items:center;gap:12px;padding:14px 20px}
-  header .dot{width:10px;height:34px;background:var(--gold)}
-  header h1{font-size:20px;font-weight:700;letter-spacing:.2px}
-  header p{font-size:13px;opacity:.7}
-  #stage{position:relative;width:100%;max-width:1200px;margin:0 auto;background:#000}
-  #stage video{display:block;width:100%;aspect-ratio:16/10;background:#000}
-  #chapters{max-width:1200px;margin:14px auto 30px;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
-  .ch{display:flex;align-items:center;gap:10px;background:#241414;border:0;color:#fff;text-align:left;padding:10px 12px;border-radius:6px;cursor:pointer;font-size:14px}
-  .ch b{background:var(--gold);color:#5a1414;min-width:30px;height:30px;display:grid;place-items:center;border-radius:4px;font-size:15px}
-  .ch.on{background:var(--maroon);outline:2px solid var(--gold)}
-  .ch span{flex:1}
-  .ch i{font-style:normal;opacity:.6;font-size:12px}
-  #rotateHint{display:none}
-
-  /* Phone held upright: turn the player sideways so it fills the screen */
-  @media (orientation:portrait) and (max-width:900px){
-    body.landscape-mode{overflow:hidden}
-    body.landscape-mode header,body.landscape-mode #chapters{display:none}
-    body.landscape-mode #stage{
-      position:fixed;top:0;left:0;max-width:none;
-      width:100vh;width:100dvh;height:100vw;
-      transform-origin:top left;transform:translateX(100vw) rotate(90deg);
-      z-index:10;display:flex;align-items:center;justify-content:center}
-    body.landscape-mode #stage video{width:100%;height:100%;aspect-ratio:auto;object-fit:contain}
-    body.landscape-mode #rotateHint{display:block}
-  }
-  #exitBtn{display:none;position:absolute;top:10px;right:10px;z-index:20;background:rgba(0,0,0,.55);color:#fff;border:1px solid #fff5;border-radius:20px;padding:6px 14px;font-size:13px}
-  body.landscape-mode #exitBtn{display:block}
-  #playOverlay{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.35);cursor:pointer;z-index:5}
-  #playOverlay div{background:var(--maroon);border:3px solid var(--gold);border-radius:50%;width:84px;height:84px;display:grid;place-items:center}
-  #playOverlay div:after{content:"";border-left:28px solid #fff;border-top:17px solid transparent;border-bottom:17px solid transparent;margin-left:8px}
-</style>
-</head>
-<body>
-<header>
-  <div class="dot"></div>
-  <div><h1>Luma ERP — Mandi ka Hisaab, Aasaan</h1><p>11 features · 7 minute</p></div>
-</header>
-
+:root{--m:#7a1f1f;--g:#ffc800;--gr:#186e40;--bg:#120a0a;--card:#211313;--line:#3a2422;--mut:#c2aeab}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{background:var(--bg);color:#fff;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;gap:12px;align-items:center;padding:14px 18px}
+header .dot{width:10px;height:36px;background:var(--g)}
+h1{font-size:20px;line-height:1.15}
+header p{font-size:13px;color:var(--mut)}
+#stage{position:relative;max-width:1100px;margin:0 auto;background:#000}
+#stage video{display:block;width:100%;aspect-ratio:16/10;background:#000}
+#play{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.35);border:0;cursor:pointer}
+#play span{width:86px;height:86px;border-radius:50%;background:var(--m);border:3px solid var(--g);display:grid;place-items:center}
+#play span:after{content:"";border-left:28px solid #fff;border-top:17px solid transparent;border-bottom:17px solid transparent;margin-left:8px}
+#close{display:none;position:absolute;top:10px;right:10px;z-index:5;background:rgba(0,0,0,.6);color:#fff;border:1px solid #fff6;border-radius:20px;padding:8px 14px;font-size:14px}
+/* scrub bar */
+.ctl{max-width:1100px;margin:0 auto;padding:10px 14px;background:#1a0f0f;border-bottom:1px solid var(--line)}
+.bar{position:relative;height:34px;cursor:pointer;touch-action:none}
+.track{position:absolute;left:0;right:0;top:14px;height:6px;border-radius:3px;background:#3a2422}
+.fill{position:absolute;left:0;top:14px;height:6px;border-radius:3px;background:var(--g)}
+.tick{position:absolute;top:10px;width:2px;height:14px;background:#ffffff55}
+.knob{position:absolute;top:7px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--g);box-shadow:0 0 0 4px #ffc80033}
+.tip{position:absolute;bottom:34px;transform:translateX(-50%);background:var(--gr);color:#fff;font-size:12px;padding:4px 8px;border-radius:6px;white-space:nowrap;display:none;pointer-events:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.row button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:#fff;font:600 14px system-ui,sans-serif;cursor:pointer}
+.row button.on{background:var(--g);color:#3a0d0d;border-color:var(--g)}
+#time{color:var(--mut);font-size:13px;margin-left:auto;font-variant-numeric:tabular-nums}
+/* points */
+main{max-width:1100px;margin:0 auto;padding:14px 14px 60px}
+.intro{display:flex;align-items:center;gap:12px;width:100%;background:var(--m);border:0;color:#fff;border-radius:10px;padding:12px 14px;font:600 15px system-ui,sans-serif;cursor:pointer;margin-bottom:14px;text-align:left}
+.sec h2{font-size:14px;color:var(--g);margin:16px 2px 8px;letter-spacing:.02em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.pt{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:0;color:#fff;cursor:pointer;text-align:left;overflow:hidden;min-height:48px;font:15px system-ui,sans-serif}
+.pt b{flex:none;width:44px;align-self:stretch;display:grid;place-items:center;background:var(--g);color:#14462a;font-size:16px}
+.pt span{flex:1;padding:8px 0}
+.pt i{font-style:normal;color:var(--mut);font-size:12px;padding-right:10px}
+.pt.on{background:var(--gr);border-color:var(--gr)}
+.pt:focus-visible,.row button:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+/* phone upright: turn player sideways */
+@media (orientation:portrait) and (max-width:900px){
+ body.land{overflow:hidden}
+ body.land header,body.land main,body.land .ctl{display:none}
+ body.land #stage{position:fixed;top:0;left:0;max-width:none;width:100vh;width:100dvh;height:100vw;transform-origin:top left;transform:translateX(100vw) rotate(90deg);z-index:10}
+ body.land #stage video{width:100%;height:100%;aspect-ratio:auto;object-fit:contain}
+}
+body.land #close{display:block}
+</style></head><body>
+<header><div class="dot"></div><div><h1>Luma ERP — Laptop Tour</h1><p>8 sections · 30 features · about 3 minutes. Tap any point to jump to it.</p></div></header>
 <div id="stage">
-  <video id="v" src="luma_demo.mp4" poster="poster.jpg" playsinline controls preload="metadata"></video>
-  <div id="playOverlay"><div></div></div>
-  <button id="exitBtn">✕ Close</button>
+ <video id="v" src="luma_demo.mp4" poster="poster.jpg" playsinline controls preload="metadata"></video>
+ <button id="play" aria-label="Play"><span></span></button>
+ <button id="close">✕ Close</button>
 </div>
-
-<div id="chapters"></div>
-
-<script>
-const CH=[[0,"Udhaar ki Hadd, Bill Wahin Band"],[34.3,"Kis ka Kitna Udhaar? Ek Nazar Mein"],[68.53,"Ek Click, Bill WhatsApp Par"],[93.96,"Sara Stock, Har Godam, Ek Jagah"],[126.03,"Mann Daalo, Kilo Khud Bane"],[169.9,"Har Kilo ki Asal Laagat"],[219.17,"Phansa Maal, Fauran Pakdo"],[252.54,"Kami Chhup Nahi Sakti"],[285.51,"Kaam Munshi ka, Control Aap ka"],[337.64,"Rate Ek Baar, Ghalti Zero"],[371.31,"Asal Munafa, Sirf Malik Dekhe"]];
-const v=document.getElementById('v'),box=document.getElementById('chapters'),stage=document.getElementById('stage');
-const isPhone=()=>matchMedia('(max-width:900px)').matches;
+<div class="ctl">
+ <div class="bar" id="bar"><div class="track"></div><div class="fill" id="fill"></div><div id="ticks"></div><div class="knob" id="knob"></div><div class="tip" id="tip"></div></div>
+ <div class="row">
+  <button id="back">« 10s</button><button id="fwd">10s »</button><button id="prev">‹ Point</button><button id="next">Point ›</button>
+  <button class="sp" data-s="1">1×</button><button class="sp" data-s="1.25">1.25×</button><button class="sp" data-s="1.5">1.5×</button><button class="sp" data-s="2">2×</button>
+  <span id="time">0:00</span>
+ </div>
+</div>
+<main>
+ <button class="intro" id="intro">▶ Start from the intro (0:00)</button>
+ <div id="list"></div>
+</main>
+<script>{
+const D={"intro": 0, "points": [{"n": 1, "t": 36.5, "title": "Home at a Glance"}, {"n": 2, "t": 44.0, "title": "Monthly Sales Trend"}, {"n": 3, "t": 50.7, "title": "Daily Tasks in One Click"}, {"n": 4, "t": 55.1, "title": "Selling Hub"}, {"n": 5, "t": 62.8, "title": "Customers, Orders & Bills"}, {"n": 6, "t": 67.8, "title": "Rates in Owner's Control"}, {"n": 7, "t": 71.7, "title": "Item-wise Sales Report"}, {"n": 8, "t": 74.1, "title": "Customer Credit Balance"}, {"n": 9, "t": 78.8, "title": "Buying Hub"}, {"n": 10, "t": 81.0, "title": "Purchase Orders & Supplier Bills"}, {"n": 11, "t": 87.3, "title": "Supplier Directory"}, {"n": 12, "t": 91.9, "title": "Supplier Reports"}, {"n": 13, "t": 96.7, "title": "Total Stock Value"}, {"n": 14, "t": 100.7, "title": "Stock Value by Godown"}, {"n": 15, "t": 105.8, "title": "Stock In / Out Reports"}, {"n": 16, "t": 110.0, "title": "Every Stock Movement"}, {"n": 17, "t": 115.0, "title": "Ledger, Balance & Ageing"}, {"n": 18, "t": 120.0, "title": "Mann, Bori & Kilo Units"}, {"n": 19, "t": 124.7, "title": "Godown Count & Landed Cost"}, {"n": 20, "t": 127.0, "title": "Income vs Expense"}, {"n": 21, "t": 131.4, "title": "Sales, Purchases & Cash Flow"}, {"n": 22, "t": 134.5, "title": "Accounts, Bills & Ledgers"}, {"n": 23, "t": 137.2, "title": "Bank Reconciliation"}, {"n": 24, "t": 146.0, "title": "Supplier Payables"}, {"n": 25, "t": 149.5, "title": "Who You Owe & Since When"}, {"n": 26, "t": 152.0, "title": "Customer Receivables"}, {"n": 27, "t": 154.8, "title": "Udhaar Report & Sales Register"}, {"n": 28, "t": 158.9, "title": "Party Ledgers"}, {"n": 29, "t": 162.5, "title": "Trial Balance, P&L, Balance Sheet"}, {"n": 30, "t": 167.5, "title": "Profit per Item & Trends"}], "sections": [{"name": "Home", "a": 0, "b": 3}, {"name": "Selling", "a": 3, "b": 8}, {"name": "Buying", "a": 8, "b": 12}, {"name": "Stock", "a": 12, "b": 19}, {"name": "Accounting", "a": 19, "b": 23}, {"name": "Payables", "a": 23, "b": 25}, {"name": "Receivables", "a": 25, "b": 27}, {"name": "Financial Reports", "a": 27, "b": 30}]};
+const v=document.getElementById('v'),stage=document.getElementById('stage'),list=document.getElementById('list');
 const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
-CH.forEach(([t,n],i)=>{const b=document.createElement('button');b.className='ch';b.innerHTML=`<b>${i+1}</b><span>${n}</span><i>${fmt(t)}</i>`;b.onclick=()=>{v.currentTime=t+0.05;start()};box.appendChild(b)});
-const btns=[...box.children];
-v.addEventListener('timeupdate',()=>{let k=0;CH.forEach(([t],i)=>{if(v.currentTime>=t)k=i});btns.forEach((b,i)=>b.classList.toggle('on',i===k))});
-
-async function goLandscape(){
-  if(!isPhone())return;
-  // Android Chrome: real fullscreen + rotate lock
-  try{
-    if(stage.requestFullscreen){await stage.requestFullscreen({navigationUI:'hide'});}
-    if(screen.orientation&&screen.orientation.lock){await screen.orientation.lock('landscape');return;}
-  }catch(e){}
-  // iPhone / fallback: turn the player sideways with CSS
-  document.body.classList.add('landscape-mode');
+const P=D.points;
+list.innerHTML=D.sections.map(s=>'<section class="sec"><h2>'+s.name+'</h2><div class="grid">'+P.slice(s.a,s.b).map(p=>'<button class="pt" data-t="'+p.t+'" data-n="'+p.n+'"><b>'+p.n+'</b><span>'+p.title+'</span><i>'+fmt(p.t)+'</i></button>').join('')+'</div></section>').join('');
+const btns=[...document.querySelectorAll('.pt')];
+const isPhone=()=>matchMedia('(max-width:900px)').matches;
+async function land(){
+ if(!isPhone())return;
+ try{ if(stage.requestFullscreen) await stage.requestFullscreen({navigationUI:'hide'}); if(screen.orientation&&screen.orientation.lock){await screen.orientation.lock('landscape');return;} }catch(e){}
+ document.body.classList.add('land');
 }
-function exitLandscape(){
-  document.body.classList.remove('landscape-mode');
-  try{if(document.fullscreenElement)document.exitFullscreen();screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}
-}
-function start(){document.getElementById('playOverlay').style.display='none';goLandscape();v.play()}
-document.getElementById('playOverlay').onclick=start;
-document.getElementById('exitBtn').onclick=()=>{v.pause();exitLandscape()};
-v.addEventListener('play',()=>{document.getElementById('playOverlay').style.display='none'});
-v.addEventListener('ended',exitLandscape);
-document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)document.body.classList.remove('landscape-mode')});
-// Phone already turned sideways: no need for CSS rotation
-matchMedia('(orientation:landscape)').addEventListener('change',e=>{if(e.matches)document.body.classList.remove('landscape-mode')});
-</script>
-</body>
-</html>
+function unland(){document.body.classList.remove('land');try{if(document.fullscreenElement)document.exitFullscreen();screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}}
+function go(t){v.currentTime=t;document.getElementById('play').style.display='none';land();v.play().catch(()=>{})}
+btns.forEach(b=>b.addEventListener('click',()=>go(+b.dataset.t+0.05)));
+document.getElementById('intro').onclick=()=>go(0);
+document.getElementById('play').onclick=()=>go(v.currentTime||0);
+document.getElementById('close').onclick=()=>{v.pause();unland()};
+v.addEventListener('play',()=>document.getElementById('play').style.display='none');
+v.addEventListener('ended',unland);
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)document.body.classList.remove('land')});
+matchMedia('(orientation:landscape)').addEventListener('change',e=>{if(e.matches)document.body.classList.remove('land')});
+// skip + speed
+const cur=()=>{let k=-1;P.forEach((p,i)=>{if(v.currentTime>=p.t-0.05)k=i});return k};
+document.getElementById('back').onclick=()=>v.currentTime=Math.max(0,v.currentTime-10);
+document.getElementById('fwd').onclick=()=>v.currentTime=Math.min(v.duration||1e9,v.currentTime+10);
+document.getElementById('next').onclick=()=>{const k=cur();if(k<P.length-1)go(P[k+1].t+0.05)};
+document.getElementById('prev').onclick=()=>{const k=cur();go(k<=0?0:P[k-1].t+0.05)};
+const sps=[...document.querySelectorAll('.sp')];
+sps.forEach(b=>b.onclick=()=>{v.playbackRate=+b.dataset.s;sps.forEach(x=>x.classList.toggle('on',x===b))});sps[0].classList.add('on');
+// scrub bar with point ticks, drag to seek
+const bar=document.getElementById('bar'),fill=document.getElementById('fill'),knob=document.getElementById('knob'),tip=document.getElementById('tip'),ticks=document.getElementById('ticks');
+const dur=()=>v.duration||P[P.length-1].t+8;
+function drawTicks(){ticks.innerHTML=P.map(p=>'<div class="tick" style="left:'+(p.t/dur()*100)+'%"></div>').join('')}
+v.addEventListener('loadedmetadata',drawTicks);drawTicks();
+function show(){const f=v.currentTime/dur()*100;fill.style.width=f+'%';knob.style.left=f+'%';document.getElementById('time').textContent=fmt(v.currentTime)+' / '+fmt(dur());const k=cur();btns.forEach((b,i)=>b.classList.toggle('on',i===k))}
+v.addEventListener('timeupdate',show);
+let drag=false;
+function at(e){const r=bar.getBoundingClientRect();const x=Math.min(Math.max(e.clientX-r.left,0),r.width);return x/r.width*dur()}
+function label(t,e){let k=-1;P.forEach((p,i)=>{if(t>=p.t)k=i});const r=bar.getBoundingClientRect();tip.style.display='block';tip.style.left=Math.min(Math.max(e.clientX-r.left,60),r.width-60)+'px';tip.textContent=fmt(t)+(k>=0?'  ·  '+P[k].n+'. '+P[k].title:'  ·  Intro')}
+bar.addEventListener('pointerdown',e=>{drag=true;bar.setPointerCapture(e.pointerId);const t=at(e);v.currentTime=t;label(t,e);show()});
+bar.addEventListener('pointermove',e=>{const t=at(e);if(drag){v.currentTime=t;show()}label(t,e)});
+bar.addEventListener('pointerup',()=>{drag=false;tip.style.display='none'});
+bar.addEventListener('pointerleave',()=>{if(!drag)tip.style.display='none'});
+}</script></body></html>
